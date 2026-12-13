@@ -1,0 +1,45 @@
+{
+	"name": "smm2-tracker",
+	"version": "0.0.0",
+	"private": true,
+	"description": "Cross-platform Super Mario Maker 2 play tracker for OBS",
+	"homepage": "https://github.com/hyunbinseo/smm2-tracker#readme",
+	"bugs": {
+		"url": "https://github.com/hyunbinseo/smm2-tracker/issues"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/hyunbinseo/smm2-tracker.git"
+	},
+	"bin": {
+		"smm2-tracker": "./dist/cli.mjs"
+	},
+	"files": [
+		"dist"
+	],
+	"type": "module",
+	"scripts": {
+		"build": "vp pack",
+		"check": "vp check",
+		"dev": "vp pack --watch",
+		"prepare": "vp config",
+		"prepublishOnly": "vp run build",
+		"start": "node dist/cli.mjs",
+		"test": "vp test"
+	},
+	"devDependencies": {
+		"@types/node": "^24.0.0",
+		"typescript": "^7.0.2",
+		"vite-plus": "catalog:"
+	},
+	"devEngines": {
+		"packageManager": {
+			"name": "pnpm",
+			"version": "12.29.0",
+			"onFail": "download"
+		}
+	},
+	"engines": {
+		"node": ">=24"
+	}
+}
