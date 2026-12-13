@@ -24,7 +24,7 @@ The game language is Korean for now. It sets the OCR data and the reference crop
 
 | Event                 | Used for                                                   | Likely method                    |
 | --------------------- | ---------------------------------------------------------- | -------------------------------- |
-| Course start screen   | New attempt; read code, title, creator                     | Template match + OCR             |
+| Course start screen   | New attempt; read code, crop title and creator             | Template match + OCR             |
 | Death and restart     | Death count                                                | HUD change after death           |
 | Course clear          | Mark course cleared; read clear time from the clear screen | Template match + digit templates |
 | Exit or skip          | End attempt without a clear                                | Pause menu or Endless map        |
@@ -36,7 +36,7 @@ The game language is Korean for now. It sets the OCR data and the reference crop
 
 | Record      | Fields                                                                                      |
 | ----------- | ------------------------------------------------------------------------------------------- |
-| Course      | Code, title, creator, first seen, cleared                                                   |
+| Course      | Code, title and creator crop, typed title and creator, first seen, cleared                  |
 | Attempt     | Course, mode, start, end, deaths, result (clear, exit, skip), clear time (as shown in game) |
 | Endless run | Start, end, clears, lives over time                                                         |
 
@@ -89,7 +89,7 @@ Each frame first goes through cheap similarity checks against known screens. OCR
 2. **Match known screens:** each screen region is reduced to a perceptual hash (dHash: 9×8 grayscale, 64 bits) and compared with the hashes of known screens by Hamming distance. This takes microseconds per frame and rejects most frames.
 3. **Confirm the match:** a hash match is confirmed by normalized correlation against the reference crop. Black and fade screens use average brightness instead, and HUD state uses color checks on a few pixels.
 4. **Debounce:** a state machine requires a screen for N frames and allows only valid transitions, so one event never counts twice.
-5. **Read text once:** OCR and digit matching run only on a confirmed screen, once per appearance, and the result is cached until the screen leaves. Course code, title and creator go through OCR, limited to the characters a course code can contain. Lives, the Endless clear count and the clear time use digit templates.
+5. **Read text once:** OCR and digit matching run only on a confirmed screen, once per appearance, and the result is cached until the screen leaves. The course code goes through OCR, limited to the characters a course code can contain. Title and creator are saved as a crop instead, because players type them in any language. The panel shows the crop and can store typed text. Lives, the Endless clear count and the clear time use digit templates.
 6. **Validate:** accept a course code only when two reads agree, and recheck a clear count that jumps by 3 or more.
 
 Reference crops come from the user's own capture, because scaling and color range (limited vs full) shift pixel values. A capture mode in the app saves labeled frames for building and testing them.
